@@ -3,73 +3,67 @@ tag-template: 'v$RESOLVED_VERSION'
 
 categories:
   - title: '💥 Breaking Changes'
-    labels:
-      - 'breaking'
-      - 'breaking-change'
+    semver-increment: 'major'
+    when:
+      labels:
+        - 'breaking'
+        - 'breaking-change'
 
   - title: '✨ New Features'
-    labels:
-      - 'enhancement'
-      - 'feature'
+    semver-increment: 'minor'
+    when:
+      labels:
+        - 'enhancement'
+        - 'feature'
 
   - title: '🐛 Bug Fixes'
-    labels:
-      - 'bug'
-      - 'fix'
-      - 'bugfix'
+    when:
+      labels:
+        - 'bug'
+        - 'fix'
+        - 'bugfix'
 
   - title: '⚡ Performance'
-    labels:
-      - 'performance'
+    when:
+      labels:
+        - 'performance'
 
   - title: '🔧 Improvements & Refactoring'
-    labels:
-      - 'refactoring'
-      - 'improvement'
+    when:
+      labels:
+        - 'refactoring'
+        - 'improvement'
 
   - title: '🌐 Translations'
-    labels:
-      - 'translation'
-      - 'i18n'
+    when:
+      labels:
+        - 'translation'
+        - 'i18n'
 
   - title: '📖 Documentation'
-    labels:
-      - 'documentation'
-      - 'docs'
+    when:
+      labels:
+        - 'documentation'
+        - 'docs'
 
   - title: '🔩 Dependencies'
-    labels:
-      - 'dependencies'
-      - 'build'
+    when:
+      labels:
+        - 'dependencies'
+        - 'build'
 
   - title: '🔁 CI/CD'
-    labels:
-      - 'ci'
-      - 'ci/cd'
+    when:
+      labels:
+        - 'ci'
+        - 'ci/cd'
 
-change-template: '- $TITLE @$AUTHOR (#$NUMBER)'
+  # Version: alles ohne Breaking/Feature-Label ergibt einen Patch
+  - type: 'version-resolver'
+    semver-increment: 'patch'
+
+change-template: '- $CHANGE_TITLE @$CHANGE_AUTHOR ($CHANGE_REFERENCE)'
 change-title-escapes: '\<*_&'
-
-version-resolver:
-  major:
-    labels:
-      - 'breaking'
-      - 'breaking-change'
-  minor:
-    labels:
-      - 'enhancement'
-      - 'feature'
-  patch:
-    labels:
-      - 'bug'
-      - 'fix'
-      - 'bugfix'
-      - 'performance'
-      - 'refactoring'
-      - 'improvement'
-      - 'dependencies'
-      - 'documentation'
-  default: patch
 
 template: |
   ## 🌡️ Tempix $RESOLVED_VERSION
